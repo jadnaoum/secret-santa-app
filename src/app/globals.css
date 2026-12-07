@@ -1,0 +1,162 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  /* Custom Secret Santa tokens */
+  --color-ss-bg: #0A1324;
+  --color-ss-gold: #FFD93D;
+  --color-ss-green: #6BCB77;
+  --color-ss-red: #E85D5D;
+  --color-ss-sage: #B8D0F0;
+}
+
+:root {
+  --radius: 0.625rem;
+  /* Dark forest green theme */
+  --background: #0A1324;
+  --foreground: #FFFFFF;
+  --card: rgba(184, 208, 240, 0.10);
+  --card-foreground: #FFFFFF;
+  --popover: #15233F;
+  --popover-foreground: #FFFFFF;
+  --primary: #1E3A6A;
+  --primary-foreground: #B8D0F0;
+  --secondary: rgba(184, 208, 240, 0.10);
+  --secondary-foreground: rgba(184, 208, 240, 0.6);
+  --muted: rgba(184, 208, 240, 0.08);
+  --muted-foreground: rgba(184, 208, 240, 0.4);
+  --accent: rgba(184, 208, 240, 0.10);
+  --accent-foreground: #B8D0F0;
+  --destructive: #E85D5D;
+  --border: rgba(184, 208, 240, 0.15);
+  --input: rgba(184, 208, 240, 0.10);
+  --ring: rgba(184, 208, 240, 0.3);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: #15233F;
+  --sidebar-foreground: #FFFFFF;
+  --sidebar-primary: #1E3A6A;
+  --sidebar-primary-foreground: #B8D0F0;
+  --sidebar-accent: rgba(184, 208, 240, 0.10);
+  --sidebar-accent-foreground: #B8D0F0;
+  --sidebar-border: rgba(184, 208, 240, 0.15);
+  --sidebar-ring: rgba(184, 208, 240, 0.3);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body {
+    /* No rubber-band bounce: pages that fit the screen shouldn't move. */
+    overscroll-behavior: none;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Trebuchet MS', sans-serif;
+  }
+}
+
+/* ── Festive animations ───────────────────────────────────────
+   Everything here is switched off for people who turn on "Reduce Motion". */
+
+@keyframes ss-snowfall {
+  from { transform: translate3d(0, -10vh, 0); }
+  to   { transform: translate3d(var(--drift, 0px), 110vh, 0); }
+}
+
+@keyframes ss-bob {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50%      { transform: translateY(-6px) rotate(3deg); }
+}
+
+/* A wiggle, then a pause, every 3 seconds. */
+@keyframes ss-wiggle {
+  0%, 60%, 100% { transform: rotate(0) scale(1); }
+  66% { transform: rotate(-12deg) scale(1.1); }
+  72% { transform: rotate(10deg) scale(1.1); }
+  78% { transform: rotate(-8deg) scale(1.05); }
+  84% { transform: rotate(5deg) scale(1.05); }
+  90% { transform: rotate(0) scale(1); }
+}
+
+@keyframes ss-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 217, 61, 0), 0 0 18px rgba(255, 217, 61, 0.15); }
+  50%      { box-shadow: 0 0 0 4px rgba(255, 217, 61, 0.12), 0 0 32px rgba(255, 217, 61, 0.35); }
+}
+
+@keyframes ss-pop {
+  0%   { transform: scale(0.4); }
+  60%  { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+
+@keyframes ss-confetti {
+  0%   { transform: translate(0, 0) rotate(0); opacity: 1; }
+  100% { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; }
+}
+
+@keyframes ss-rise {
+  from { transform: translateY(8px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+.ss-snowflake { animation: ss-snowfall linear infinite; }
+.ss-bob       { animation: ss-bob 3s ease-in-out infinite; display: inline-block; }
+.ss-wiggle    { animation: ss-wiggle 3s ease-in-out infinite; display: inline-block; }
+.ss-glow      { animation: ss-glow 2.4s ease-in-out infinite; }
+.ss-pop       { animation: ss-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.ss-confetti  { animation: ss-confetti 1.4s cubic-bezier(0.2, 0.7, 0.4, 1) forwards; }
+.ss-rise      { animation: ss-rise 0.5s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-snowflake, .ss-confetti { display: none; }
+  .ss-bob, .ss-wiggle, .ss-glow, .ss-pop, .ss-rise { animation: none; }
+}

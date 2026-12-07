@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Full-bleed square: phones apply their own rounded mask ("maskable" icon).
+       Everything important sits inside the central safe zone. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#2A4B85"/>
+      <stop offset="1" stop-color="#0A1324"/>
+    </linearGradient>
+    <linearGradient id="box" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E25252"/>
+      <stop offset="1" stop-color="#B83232"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+
+  <!-- Sparkles -->
+  <g fill="#FFD93D">
+    <path d="M128 132 l6 20 20 6 -20 6 -6 20 -6 -20 -20 -6 20 -6z" opacity="0.9"/>
+    <path d="M388 118 l4 13 13 4 -13 4 -4 13 -4 -13 -13 -4 13 -4z" opacity="0.7"/>
+    <path d="M404 318 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4z" opacity="0.6"/>
+  </g>
+  <g fill="#FFFFFF" opacity="0.35">
+    <circle cx="104" cy="300" r="5"/>
+    <circle cx="410" cy="220" r="4"/>
+    <circle cx="170" cy="96" r="3"/>
+  </g>
+
+  <!-- Gift box -->
+  <rect x="146" y="258" width="220" height="148" rx="14" fill="url(#box)"/>
+  <rect x="146" y="258" width="220" height="18" fill="#9E2A2A" opacity="0.5"/>
+  <rect x="130" y="204" width="252" height="62" rx="12" fill="#E85D5D"/>
+  <!-- Ribbon -->
+  <rect x="237" y="204" width="38" height="202" fill="#FFD93D"/>
+  <rect x="237" y="258" width="38" height="18" fill="#E0B92E"/>
+  <!-- Bow -->
+  <path d="M256 206 C 222 150, 160 158, 182 200 C 194 222, 232 214, 256 206 Z" fill="#FFD93D"/>
+  <path d="M256 206 C 290 150, 352 158, 330 200 C 318 222, 280 214, 256 206 Z" fill="#FFD93D"/>
+  <path d="M256 206 C 236 186, 200 184, 196 198 C 210 206, 236 210, 256 206 Z" fill="#E0B92E"/>
+  <path d="M256 206 C 276 186, 312 184, 316 198 C 302 206, 276 210, 256 206 Z" fill="#E0B92E"/>
+  <circle cx="256" cy="206" r="15" fill="#F2C531"/>
+</svg>
